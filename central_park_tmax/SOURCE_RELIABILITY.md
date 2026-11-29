@@ -13,7 +13,7 @@ quantisation section — are deliberately frozen at what was known when the call
 and should not be refreshed. Everything else tracks the latest run.
 
 This document exists because on 09-11 I claimed the preliminary CLI had beaten the
-six-hour group and that "the ordering is reversed." **Tested across all 119 days, that is
+six-hour group and that "the ordering is reversed." **Tested across all 120 days, that is
 wrong.** The groups are settlement-grade and the preliminary is not.
 
 ## Clock labels after DST ends (2026-11-01)
@@ -38,10 +38,10 @@ sample before pooling it.
 
 | source | available | matches settlement |
 |---|---|---|
-| morning group (8 AM–2 PM) | 1:51 PM | 37/119 — **31 %** |
-| preliminary CLI | ~4:31–5:14 PM ‡ | 80/96 — **83 %** |
-| afternoon group (2 PM–8 PM) | 7:51 PM | 95/119 — **80 %** † |
-| **max of ALL same-day groups** | **7:51 PM** | **111/119 — 93 %** |
+| morning group (8 AM–2 PM) | 1:51 PM | 38/120 — **32 %** |
+| preliminary CLI | ~4:31–5:14 PM ‡ | 81/97 — **84 %** |
+| afternoon group (2 PM–8 PM) | 7:51 PM | 96/120 — **80 %** † |
+| **max of ALL same-day groups** | **7:51 PM** | **112/120 — 93 %** |
 
 ‡ **Not always.** On 2026-09-28 the preliminary was issued at **9:41 PM**, absent from
 both api.weather.gov and IEM AFOS through 5:47 PM — a real absence, not a feed miss. It
@@ -58,7 +58,7 @@ rather than measured.**
 It originally read "max of both groups" and was computed from the morning and afternoon
 groups only. 2026-09-14 broke it: an overnight-max day settling at 75, where morning
 (73.04) and afternoon (73.94) both round to 74, while the **2 AM–8 AM group reads 75.02**
-and was never consulted. Across the 119 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
+and was never consulted. Across the 120 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
 10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) and 11-27 (a pre-sunrise 57 in the 02-08 group only) — where all-same-day-groups misses eight. 10-13's maximum is in the 20-02 group, which spans
 midnight local and is excluded by construction (see the 10-13 section). 10-17's is in **no group at all**:
 it was set at 12:08 AM LST, in the minutes before the 02-08 window opens (see the 10-17 section). 10-27's is the same family: 61 at 12:27 AM LST, in no group (see the 10-27 section). The 98 % was under-specified, not wrong; two
@@ -263,7 +263,7 @@ It is not a one-off. Across the 49 days:
 
 | | days |
 |---|---|
-| afternoon group **exactly equals** the morning group | **27/119** — upper bound |
+| afternoon group **exactly equals** the morning group | **28/120** — upper bound |
 | …and also exceeds every snapshot inside its own window | **15** |
 
 Twelve exact ties, each landing precisely on the morning maximum, looked far more
@@ -1162,6 +1162,15 @@ groups were wrong, so daytime-only groups would have missed it. The preliminary 
 later low, final 45 at 11:35 PM LST. No evening warm-up this time (the NWS hourly said 48 falling to 47). The subset is now
 n=14 {-1 ×1, +0 ×12, +1 ×1}. The narrow-bucket price list now includes 11-27 (57-58 at 100 c, correct). Kalshi's
 KXHIGHNY-26NOV13 still has no result on the morning of 11-28, fifteen days after the close.
+
+**11-28: a flat 51 that simply held, and pool and market both on the +1 side.** Mild, dry, W wind: a steady climb to 51.08 F at
+13:51, 14:51 and 15:51, banked 51 at the *top* of 51-, equal to the morning group and flat. The equal&flat pool (n=19, +0 only 3)
+put ~76 % on 52-53 and ~22 % on 51-; the 16:00 market ~77.5 % and ~19.5 % (the 15:00 candle, a thin book, had ~46 / ~51 and
+swung to the pool's side once the third flat 51 printed). It settled **51 at 4:45 PM LST = the 17:45 label**: +0, point
+estimate 52 off by one, the plateau held to the 16:51 ob (51.08 F) and cooled after sunset, the preliminary already said 51.
+Pool and market agreed (so no table row) and both lost the bucket. The afternoon group (10.6 C) exactly equals the morning
+group (duplicate, 28 of 120). Equal & flat is now n=20 {-1 ×1, +0 ×4, +1 ×12, +2 ×3}. A 60 % mode still loses 40 % of the time.
+Kalshi's KXHIGHNY-26NOV13 still has no result on the morning of 11-29, sixteen days after the close.
 
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
