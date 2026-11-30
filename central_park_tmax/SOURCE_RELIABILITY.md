@@ -13,7 +13,7 @@ quantisation section — are deliberately frozen at what was known when the call
 and should not be refreshed. Everything else tracks the latest run.
 
 This document exists because on 09-11 I claimed the preliminary CLI had beaten the
-six-hour group and that "the ordering is reversed." **Tested across all 120 days, that is
+six-hour group and that "the ordering is reversed." **Tested across all 121 days, that is
 wrong.** The groups are settlement-grade and the preliminary is not.
 
 ## Clock labels after DST ends (2026-11-01)
@@ -38,10 +38,10 @@ sample before pooling it.
 
 | source | available | matches settlement |
 |---|---|---|
-| morning group (8 AM–2 PM) | 1:51 PM | 38/120 — **32 %** |
-| preliminary CLI | ~4:31–5:14 PM ‡ | 81/97 — **84 %** |
-| afternoon group (2 PM–8 PM) | 7:51 PM | 96/120 — **80 %** † |
-| **max of ALL same-day groups** | **7:51 PM** | **112/120 — 93 %** |
+| morning group (8 AM–2 PM) | 1:51 PM | 38/121 — **31 %** |
+| preliminary CLI | ~4:31–5:14 PM ‡ | 82/98 — **84 %** |
+| afternoon group (2 PM–8 PM) | 7:51 PM | 97/121 — **80 %** † |
+| **max of ALL same-day groups** | **7:51 PM** | **113/121 — 93 %** |
 
 ‡ **Not always.** On 2026-09-28 the preliminary was issued at **9:41 PM**, absent from
 both api.weather.gov and IEM AFOS through 5:47 PM — a real absence, not a feed miss. It
@@ -58,7 +58,7 @@ rather than measured.**
 It originally read "max of both groups" and was computed from the morning and afternoon
 groups only. 2026-09-14 broke it: an overnight-max day settling at 75, where morning
 (73.04) and afternoon (73.94) both round to 74, while the **2 AM–8 AM group reads 75.02**
-and was never consulted. Across the 120 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
+and was never consulted. Across the 121 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
 10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) and 11-27 (a pre-sunrise 57 in the 02-08 group only) — where all-same-day-groups misses eight. 10-13's maximum is in the 20-02 group, which spans
 midnight local and is excluded by construction (see the 10-13 section). 10-17's is in **no group at all**:
 it was set at 12:08 AM LST, in the minutes before the 02-08 window opens (see the 10-17 section). 10-27's is the same family: 61 at 12:27 AM LST, in no group (see the 10-27 section). The 98 % was under-specified, not wrong; two
@@ -263,7 +263,7 @@ It is not a one-off. Across the 49 days:
 
 | | days |
 |---|---|
-| afternoon group **exactly equals** the morning group | **28/120** — upper bound |
+| afternoon group **exactly equals** the morning group | **28/121** — upper bound |
 | …and also exceeds every snapshot inside its own window | **15** |
 
 Twelve exact ties, each landing precisely on the morning maximum, looked far more
@@ -1171,6 +1171,15 @@ estimate 52 off by one, the plateau held to the 16:51 ob (51.08 F) and cooled af
 Pool and market agreed (so no table row) and both lost the bucket. The afternoon group (10.6 C) exactly equals the morning
 group (duplicate, 28 of 120). Equal & flat is now n=20 {-1 ×1, +0 ×4, +1 ×12, +2 ×3}. A 60 % mode still loses 40 % of the time.
 Kalshi's KXHIGHNY-26NOV13 still has no result on the morning of 11-29, sixteen days after the close.
+
+**11-29: a falling 56 after a 57 plateau, and +1 on the free boundary.** Mild, sunny, a south-wind climb: 57.02 F at 13:51 and
+14:51, 55.94 F at 15:51, banked 57 at the *bottom* of 57-58 (free boundary), below the morning group by 1 F and falling. The
+below&falling pool (n=33) put ~91 % on 57-58 (the gap<=2 subset, n=19, ~90.5 %); the 16:00 market ~97 % (the 15:00 candle, a
+thin book, ~86.5 %). It settled **58 at 2:05 PM LST = the 15:05 label**, +1: point estimate 57 off by one, the bucket
+(57-58) right on the free boundary (11-07, 12, 15, 16, 20, 29), the preliminary already said 58. The peak sat between the
+14:51 and 15:51 obs and was seen only by the 14-20 group (14.4 C = 57.92 F): the twelfth between-obs peak since 11-04. No
+evening warm-up. Below & falling is now n=34 {-1 ×1, +0 ×23, +1 ×9, +2 ×1}. Kalshi's KXHIGHNY-26NOV13 still has no result
+on the morning of 11-30, seventeen days after the close.
 
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
