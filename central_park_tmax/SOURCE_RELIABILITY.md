@@ -13,7 +13,7 @@ quantisation section — are deliberately frozen at what was known when the call
 and should not be refreshed. Everything else tracks the latest run.
 
 This document exists because on 09-11 I claimed the preliminary CLI had beaten the
-six-hour group and that "the ordering is reversed." **Tested across all 125 days, that is
+six-hour group and that "the ordering is reversed." **Tested across all 126 days, that is
 wrong.** The groups are settlement-grade and the preliminary is not.
 
 ## Clock labels after DST ends (2026-11-01)
@@ -38,10 +38,10 @@ sample before pooling it.
 
 | source | available | matches settlement |
 |---|---|---|
-| morning group (8 AM–2 PM) | 1:51 PM | 39/125 — **31 %** |
-| preliminary CLI | ~4:31–5:14 PM ‡ | 86/102 — **84 %** |
-| afternoon group (2 PM–8 PM) | 7:51 PM | 101/125 — **81 %** † |
-| **max of ALL same-day groups** | **7:51 PM** | **117/125 — 94 %** |
+| morning group (8 AM–2 PM) | 1:51 PM | 40/126 — **32 %** |
+| preliminary CLI | ~4:31–5:14 PM ‡ | 87/103 — **84 %** |
+| afternoon group (2 PM–8 PM) | 7:51 PM | 102/126 — **81 %** † |
+| **max of ALL same-day groups** | **7:51 PM** | **118/126 — 94 %** |
 
 ‡ **Not always.** On 2026-09-28 the preliminary was issued at **9:41 PM**, absent from
 both api.weather.gov and IEM AFOS through 5:47 PM — a real absence, not a feed miss. It
@@ -58,7 +58,7 @@ rather than measured.**
 It originally read "max of both groups" and was computed from the morning and afternoon
 groups only. 2026-09-14 broke it: an overnight-max day settling at 75, where morning
 (73.04) and afternoon (73.94) both round to 74, while the **2 AM–8 AM group reads 75.02**
-and was never consulted. Across the 125 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
+and was never consulted. Across the 126 days, daytime-only would miss **eleven** — 08-27, 09-14, 10-13, 10-17,
 10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) and 11-27 (a pre-sunrise 57 in the 02-08 group only) — where all-same-day-groups misses eight. 10-13's maximum is in the 20-02 group, which spans
 midnight local and is excluded by construction (see the 10-13 section). 10-17's is in **no group at all**:
 it was set at 12:08 AM LST, in the minutes before the 02-08 window opens (see the 10-17 section). 10-27's is the same family: 61 at 12:27 AM LST, in no group (see the 10-27 section). The 98 % was under-specified, not wrong; two
@@ -263,7 +263,7 @@ It is not a one-off. Across the 49 days:
 
 | | days |
 |---|---|
-| afternoon group **exactly equals** the morning group | **29/125** — upper bound |
+| afternoon group **exactly equals** the morning group | **30/126** — upper bound |
 | …and also exceeds every snapshot inside its own window | **16** |
 
 Twelve exact ties, each landing precisely on the morning maximum, looked far more
@@ -823,8 +823,9 @@ interpolated 01:00–01:05 EDT value, not the banked max. The market priced exac
 | 12-01 | 48-49 ~35 % | ~81 % | 49 | market |
 | 12-02 | 48-49 ~35 % | ~87.5 % | 49 | market |
 | 12-03 | 56-57 ~73-80 % | ~97 % | 57 | market |
+| 12-04 | 58-59 ~32-60 % | ~91.5 % | 59 | market |
 
-Five of the eight market wins (the pool has three wins, 10-22, 11-04 and 11-05; 11-06, 11-08, 11-09, 11-10, 11-11, 11-15, 11-17, 11-18, 11-19, 11-20, 11-21, 11-23, 11-24, 11-27, 11-30, 12-01, 12-02 and 12-03 made it twenty-six market wins) were cases of the pool putting too much weight on a **+2 tail**; the other three (10-28, 10-29, 11-03) were on the +0 / +1 side.
+Five of the eight market wins (the pool has three wins, 10-22, 11-04 and 11-05; 11-06, 11-08, 11-09, 11-10, 11-11, 11-15, 11-17, 11-18, 11-19, 11-20, 11-21, 11-23, 11-24, 11-27, 11-30, 12-01, 12-02, 12-03 and 12-04 made it twenty-seven market wins) were cases of the pool putting too much weight on a **+2 tail**; the other three (10-28, 10-29, 11-03) were on the +0 / +1 side.
 The pool's first win was the market putting too little weight on the **ordinary +1
 excursion** between flat hourly reads on a clear, calm afternoon (10-15, 10-18, 10-21 and
 10-22 all did it). Those are different claims and are tracked separately. The practice
@@ -1210,6 +1211,8 @@ was superseded by a later low, final 41 at 11:59 PM LST. Kalshi's KXHIGHNY-26NOV
 **12-02: a sunny cool day, +0 over the banked 49 again, the market ~87.5 % and right; point estimate 49 hit.** A steady sunny climb from 38 at 05 label to 48.0 and 48.9 F at 13:51 and 14:51 (49 again at 15:51), banked 49 at the *top* of 48-49, above the morning group (48) and rising: the same pool shape as 12-01 (above&rising n=22, ~35 % on 48-49, ~58 % on 50-51). The NWS hourly peak (49) equalled the banked value with ~1.5 h of light left, so the point estimate was 49, not the pool's +1 mode; the 16:00 market priced 48-49 at ~87.5 % (~71 % in the partial early 15:00 book). It settled **49 at 3:42 PM LST**, +0: error 0, the preliminary (high 49, low 37) equals the final, the top-of-bucket boundary held (9 of 16 since 11-04), and the market won by ~45 points (twenty-fifth). Above & rising is now n=24 {-3 ×1, +0 ×10, +1 ×9, +2 ×4}: the third miss of the +1 mode in two weeks (11-20, 12-01, 12-02). Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-3, twenty days after the close.
 
 **12-03: a mild sunny day, a between-obs peak of 57 over the banked 56, and the market ~97 % and right; point estimate 57 hit.** A strong warm-up from 44 at 07 label to 54 (12), 56 (13:51, 14:51 and 15:51), banked 56 at the *bottom* of 56-57 (a free boundary: +0 and +1 both stay), equal to the morning group (56) and flat. The equal&flat pool (n=20; subset banked == 15:51, n=17) put the mode at +1 (~54 %) and ~73-80 % on 56-57; the 16:00 market ~97 % (95.5 % at 15:00). NWS hourly peaked at 54, 2 F below the banked value. It settled **57 at 1:18 PM LST**, between the 12:51 and 13:51 LST obs (the 14-20 label group, 13.9 C = 57.02 F, caught it): a between-obs peak above the banked 56, the thirteenth since 11-04. Point estimate 57, error 0; the preliminary (high 57, low 44) equals the final; the market won by ~17-24 points (twenty-sixth). Equal & flat is now n=21 {-1 ×1, +0 ×4, +1 ×13, +2 ×3}: the +1 mode held here after missing on above&rising (11-20, 12-01, 12-02). Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-4, twenty-one days after the close.
+
+**12-04: a mild day, banked 59 by the morning group before the hourly feed showed it, +0 at the top of 58-59, and the market ~91.5-97.5 % and right; point estimate 59 hit.** A warm night (52 at 01 label) and a climb to 58 (12, 13:51, 14:51), with the 08-14 label group (15.0 C = 59.0 F) above the hourly max (58): banked 59 at the *top* of 58-59, below-flat (15:51 ob 58 < group 59, 58 = 58). The below&flat pool (n=17) ~60 % on +0 and the gap-1 subset (n=9) ~32 % (+1 ~50 %) disagreed; the 15:00 market ~97.5 %, the 16:00 market ~91.5 % on 58-59, and the NWS hourly peak (57) was below the banked value. It settled **59 at 3:54 PM LST**, +0: error 0, the preliminary (high 59, low 48) equals the final, the top-of-bucket boundary held (10 of 17 since 11-04), and the market won by 32-60 points (twenty-seventh). Below&flat is now n=18 {+0 ×12, +1 ×5, +2 ×1}. Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-5, twenty-two days after the close.
 
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
