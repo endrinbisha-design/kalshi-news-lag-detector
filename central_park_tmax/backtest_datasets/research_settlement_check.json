@@ -1,0 +1,550 @@
+{
+ "checked_days": 68,
+ "disagreements": [],
+ "days": {
+  "2026-09-30": {
+   "kalshi_bucket": [
+    74,
+    75
+   ],
+   "log_high": 74,
+   "agrees": true
+  },
+  "2026-10-01": {
+   "kalshi_bucket": [
+    75,
+    76
+   ],
+   "log_high": 76,
+   "agrees": true
+  },
+  "2026-10-02": {
+   "kalshi_bucket": [
+    83,
+    84
+   ],
+   "log_high": 83,
+   "agrees": true
+  },
+  "2026-10-03": {
+   "kalshi_bucket": [
+    70,
+    71
+   ],
+   "log_high": 70,
+   "agrees": true
+  },
+  "2026-10-04": {
+   "kalshi_bucket": [
+    -999,
+    62
+   ],
+   "log_high": 62,
+   "agrees": true
+  },
+  "2026-10-05": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 68,
+   "agrees": true
+  },
+  "2026-10-06": {
+   "kalshi_bucket": [
+    -999,
+    62
+   ],
+   "log_high": 60,
+   "agrees": true
+  },
+  "2026-10-07": {
+   "kalshi_bucket": [
+    -999,
+    65
+   ],
+   "log_high": 65,
+   "agrees": true
+  },
+  "2026-10-08": {
+   "kalshi_bucket": [
+    72,
+    73
+   ],
+   "log_high": 73,
+   "agrees": true
+  },
+  "2026-10-09": {
+   "kalshi_bucket": [
+    69,
+    70
+   ],
+   "log_high": 70,
+   "agrees": true
+  },
+  "2026-10-10": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 69,
+   "agrees": true
+  },
+  "2026-10-11": {
+   "kalshi_bucket": [
+    -999,
+    61
+   ],
+   "log_high": 60,
+   "agrees": true
+  },
+  "2026-10-12": {
+   "kalshi_bucket": [
+    69,
+    70
+   ],
+   "log_high": 70,
+   "agrees": true
+  },
+  "2026-10-13": {
+   "kalshi_bucket": [
+    71,
+    72
+   ],
+   "log_high": 71,
+   "agrees": true
+  },
+  "2026-10-14": {
+   "kalshi_bucket": [
+    -999,
+    77
+   ],
+   "log_high": 77,
+   "agrees": true
+  },
+  "2026-10-15": {
+   "kalshi_bucket": [
+    64,
+    65
+   ],
+   "log_high": 64,
+   "agrees": true
+  },
+  "2026-10-16": {
+   "kalshi_bucket": [
+    -999,
+    74
+   ],
+   "log_high": 72,
+   "agrees": true
+  },
+  "2026-10-17": {
+   "kalshi_bucket": [
+    62,
+    63
+   ],
+   "log_high": 62,
+   "agrees": true
+  },
+  "2026-10-18": {
+   "kalshi_bucket": [
+    56,
+    57
+   ],
+   "log_high": 57,
+   "agrees": true
+  },
+  "2026-10-19": {
+   "kalshi_bucket": [
+    62,
+    63
+   ],
+   "log_high": 62,
+   "agrees": true
+  },
+  "2026-10-20": {
+   "kalshi_bucket": [
+    67,
+    68
+   ],
+   "log_high": 67,
+   "agrees": true
+  },
+  "2026-10-21": {
+   "kalshi_bucket": [
+    61,
+    62
+   ],
+   "log_high": 62,
+   "agrees": true
+  },
+  "2026-10-22": {
+   "kalshi_bucket": [
+    67,
+    68
+   ],
+   "log_high": 67,
+   "agrees": true
+  },
+  "2026-10-23": {
+   "kalshi_bucket": [
+    59,
+    60
+   ],
+   "log_high": 59,
+   "agrees": true
+  },
+  "2026-10-24": {
+   "kalshi_bucket": [
+    59,
+    60
+   ],
+   "log_high": 60,
+   "agrees": true
+  },
+  "2026-10-25": {
+   "kalshi_bucket": [
+    64,
+    65
+   ],
+   "log_high": 64,
+   "agrees": true
+  },
+  "2026-10-26": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 69,
+   "agrees": true
+  },
+  "2026-10-27": {
+   "kalshi_bucket": [
+    60,
+    61
+   ],
+   "log_high": 61,
+   "agrees": true
+  },
+  "2026-10-28": {
+   "kalshi_bucket": [
+    60,
+    61
+   ],
+   "log_high": 61,
+   "agrees": true
+  },
+  "2026-10-29": {
+   "kalshi_bucket": [
+    -999,
+    66
+   ],
+   "log_high": 66,
+   "agrees": true
+  },
+  "2026-10-30": {
+   "kalshi_bucket": [
+    69,
+    70
+   ],
+   "log_high": 70,
+   "agrees": true
+  },
+  "2026-10-31": {
+   "kalshi_bucket": [
+    -999,
+    58
+   ],
+   "log_high": 58,
+   "agrees": true
+  },
+  "2026-11-01": {
+   "kalshi_bucket": [
+    -999,
+    59
+   ],
+   "log_high": 59,
+   "agrees": true
+  },
+  "2026-11-02": {
+   "kalshi_bucket": [
+    65,
+    66
+   ],
+   "log_high": 66,
+   "agrees": true
+  },
+  "2026-11-03": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 68,
+   "agrees": true
+  },
+  "2026-11-04": {
+   "kalshi_bucket": [
+    72,
+    73
+   ],
+   "log_high": 72,
+   "agrees": true
+  },
+  "2026-11-05": {
+   "kalshi_bucket": [
+    72,
+    73
+   ],
+   "log_high": 72,
+   "agrees": true
+  },
+  "2026-11-06": {
+   "kalshi_bucket": [
+    69,
+    70
+   ],
+   "log_high": 70,
+   "agrees": true
+  },
+  "2026-11-07": {
+   "kalshi_bucket": [
+    61,
+    62
+   ],
+   "log_high": 61,
+   "agrees": true
+  },
+  "2026-11-08": {
+   "kalshi_bucket": [
+    -999,
+    60
+   ],
+   "log_high": 60,
+   "agrees": true
+  },
+  "2026-11-09": {
+   "kalshi_bucket": [
+    57,
+    58
+   ],
+   "log_high": 58,
+   "agrees": true
+  },
+  "2026-11-10": {
+   "kalshi_bucket": [
+    61,
+    62
+   ],
+   "log_high": 62,
+   "agrees": true
+  },
+  "2026-11-11": {
+   "kalshi_bucket": [
+    63,
+    64
+   ],
+   "log_high": 63,
+   "agrees": true
+  },
+  "2026-11-12": {
+   "kalshi_bucket": [
+    61,
+    62
+   ],
+   "log_high": 61,
+   "agrees": true
+  },
+  "2026-11-13": {
+   "kalshi_bucket": [
+    -999,
+    49
+   ],
+   "log_high": 47,
+   "agrees": true
+  },
+  "2026-11-14": {
+   "kalshi_bucket": [
+    46,
+    47
+   ],
+   "log_high": 46,
+   "agrees": true
+  },
+  "2026-11-15": {
+   "kalshi_bucket": [
+    49,
+    50
+   ],
+   "log_high": 49,
+   "agrees": true
+  },
+  "2026-11-16": {
+   "kalshi_bucket": [
+    54,
+    55
+   ],
+   "log_high": 55,
+   "agrees": true
+  },
+  "2026-11-17": {
+   "kalshi_bucket": [
+    57,
+    58
+   ],
+   "log_high": 57,
+   "agrees": true
+  },
+  "2026-11-18": {
+   "kalshi_bucket": [
+    64,
+    65
+   ],
+   "log_high": 64,
+   "agrees": true
+  },
+  "2026-11-19": {
+   "kalshi_bucket": [
+    63,
+    64
+   ],
+   "log_high": 64,
+   "agrees": true
+  },
+  "2026-11-20": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 68,
+   "agrees": true
+  },
+  "2026-11-21": {
+   "kalshi_bucket": [
+    64,
+    65
+   ],
+   "log_high": 65,
+   "agrees": true
+  },
+  "2026-11-22": {
+   "kalshi_bucket": [
+    61,
+    62
+   ],
+   "log_high": 61,
+   "agrees": true
+  },
+  "2026-11-23": {
+   "kalshi_bucket": [
+    68,
+    69
+   ],
+   "log_high": 69,
+   "agrees": true
+  },
+  "2026-11-24": {
+   "kalshi_bucket": [
+    51,
+    52
+   ],
+   "log_high": 51,
+   "agrees": true
+  },
+  "2026-11-25": {
+   "kalshi_bucket": [
+    -999,
+    46
+   ],
+   "log_high": 45,
+   "agrees": true
+  },
+  "2026-11-26": {
+   "kalshi_bucket": [
+    -999,
+    55
+   ],
+   "log_high": 52,
+   "agrees": true
+  },
+  "2026-11-27": {
+   "kalshi_bucket": [
+    57,
+    58
+   ],
+   "log_high": 57,
+   "agrees": true
+  },
+  "2026-11-28": {
+   "kalshi_bucket": [
+    -999,
+    51
+   ],
+   "log_high": 51,
+   "agrees": true
+  },
+  "2026-11-29": {
+   "kalshi_bucket": [
+    57,
+    58
+   ],
+   "log_high": 58,
+   "agrees": true
+  },
+  "2026-11-30": {
+   "kalshi_bucket": [
+    57,
+    58
+   ],
+   "log_high": 58,
+   "agrees": true
+  },
+  "2026-12-01": {
+   "kalshi_bucket": [
+    48,
+    49
+   ],
+   "log_high": 49,
+   "agrees": true
+  },
+  "2026-12-02": {
+   "kalshi_bucket": [
+    48,
+    49
+   ],
+   "log_high": 49,
+   "agrees": true
+  },
+  "2026-12-03": {
+   "kalshi_bucket": [
+    56,
+    57
+   ],
+   "log_high": 57,
+   "agrees": true
+  },
+  "2026-12-04": {
+   "kalshi_bucket": [
+    58,
+    59
+   ],
+   "log_high": 59,
+   "agrees": true
+  },
+  "2026-12-05": {
+   "kalshi_bucket": [
+    65,
+    66
+   ],
+   "log_high": 66,
+   "agrees": true
+  },
+  "2026-12-06": {
+   "kalshi_bucket": [
+    -999,
+    53
+   ],
+   "log_high": 53,
+   "agrees": true
+  }
+ }
+}
