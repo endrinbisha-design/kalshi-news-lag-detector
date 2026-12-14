@@ -1237,6 +1237,17 @@ was superseded by a later low, final 41 at 11:59 PM LST. Kalshi's KXHIGHNY-26NOV
 
 **12-13: a mild sunny plateau, a between-obs peak of 56 that no hourly ob printed, +1 over the banked 55; point estimate 56 hit.** A clear climb from 42 (08:51 LST) to 54 (12:51) and 55.04 F at 13:51, 14:51 and 15:51 LST: banked 55 at the *bottom* of 55-56 (a free boundary), equal to the morning group (55) and flat. The equal&flat pool (n=25; subset banked == 15:51, n=21 {+0 ×5, +1 ×13, +2 ×3}) put 55-56 at ~83 % (mode +1), the 15:00 and 16:00 markets ~96.5-97 % on the same side; NWS hourly peaked at 55 = banked. It settled **56 at 2:24 PM LST**, +1: a between-obs peak that none of the hourly obs (55.04 F three times) or the 08-14 group showed, only the 14-20 label group (13.3 C = 55.94 F) and the 5-minute data, the sixteenth since 11-04. Point estimate 56 error 0 (the bucket was right for +0 and +1 alike), the preliminary (high 56, low 41) equals the final, and the market was surer by ~14 points (thirty-second). Equal & flat is now n=26 {-1 ×1, +0 ×6, +1 ×15, +2 ×3, +5 ×1}; on this shape the CLI high is a 5-minute reading ~1 F above the hourly ob in ~65 % of cases (12-03, 12-08, 12-13). Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-14, thirty-one days after the close.
 
+## Process correction, 2026-12-14: the advance calls of 12-02 to 12-13 used a one-hour-stale ob
+
+The advance call is meant to be made on the **15:51-label ob (19:51 UTC)** and compared with the 14:51-label ob, the same inputs `call_strategy_backtest.features()` uses for the pools. From 12-02 to 12-13 I polled the helper trace for the line `14:51L` and so made each call on the **14:51-label ob (18:51 UTC)** vs the 13:51 one, one hour early, and then named it "the 15:51 ob" in the entries. The 19:51 UTC ob lands in the IEM feed a few minutes after the firing, so a poll for the 14:51 line returned at once. Effects, from an audit of the twelve calls (shape = the relation of the last ob to the 08-14 group, and its direction):
+
+| Day | Shape used at call time | Shape on the true 15:51 / 14:51 obs |
+|---|---|---|
+| 12-02, 12-04, 12-08, 12-10, 12-11, 12-12 | differs (six days) | e.g. 12-08 equal&flat vs true above&rising; 12-10 equal&flat vs true below&falling; 12-12 above&rising vs true above&falling |
+| 12-03, 12-05, 12-06, 12-07, 12-09, 12-13 | same | same |
+
+The logged estimates, errors and market comparisons stand as recorded (the 16:00 candle in each entry is correct: it holds the 19:51 UTC ob). What they are **not** is a clean test of the pools: on six of the twelve days the pool I quoted was for a shape the day did not have at 19:51 UTC, and the "banked" value could also differ (12-05: banked 65 at the call, 66 on the true ob). The pool results in the notes since 12-02 should be read with that in mind. From 12-14 the call waits for the 15:51-label line.
+
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
 On 09-20 the two-point distribution's "never +2" broke. On 09-27 a second absolute claim
