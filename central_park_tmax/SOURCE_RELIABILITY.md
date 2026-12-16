@@ -13,7 +13,7 @@ quantisation section — are deliberately frozen at what was known when the call
 and should not be refreshed. Everything else tracks the latest run.
 
 This document exists because on 09-11 I claimed the preliminary CLI had beaten the
-six-hour group and that "the ordering is reversed." **Tested across all 136 days, that is
+six-hour group and that "the ordering is reversed." **Tested across all 137 days, that is
 wrong.** The groups are settlement-grade and the preliminary is not.
 
 ## Clock labels after DST ends (2026-11-01)
@@ -38,10 +38,10 @@ sample before pooling it.
 
 | source | available | matches settlement |
 |---|---|---|
-| morning group (8 AM–2 PM) | 1:51 PM | 44/136 — **32 %** |
-| preliminary CLI | ~4:31–5:14 PM ‡ | 95/113 — **84 %** |
-| afternoon group (2 PM–8 PM) | 7:51 PM | 109/136 — **80 %** † |
-| **max of ALL same-day groups** | **7:51 PM** | **126/136 — 93 %** |
+| morning group (8 AM–2 PM) | 1:51 PM | 44/137 — **32 %** |
+| preliminary CLI | ~4:31–5:14 PM ‡ | 96/114 — **84 %** |
+| afternoon group (2 PM–8 PM) | 7:51 PM | 109/137 — **80 %** † |
+| **max of ALL same-day groups** | **7:51 PM** | **127/137 — 93 %** |
 
 ‡ **Not always.** On 2026-09-28 the preliminary was issued at **9:41 PM**, absent from
 both api.weather.gov and IEM AFOS through 5:47 PM — a real absence, not a feed miss. It
@@ -58,8 +58,8 @@ rather than measured.**
 It originally read "max of both groups" and was computed from the morning and afternoon
 groups only. 2026-09-14 broke it: an overnight-max day settling at 75, where morning
 (73.04) and afternoon (73.94) both round to 74, while the **2 AM–8 AM group reads 75.02**
-and was never consulted. Across the 136 days, daytime-only would miss **thirteen** — 08-27, 09-14, 10-13, 10-17,
-10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) 11-27 (a pre-sunrise 57 in the 02-08 group only) 12-06 (a late-evening 53 at 11:59 PM LST, the preliminary 50 superseded) and 12-14 (a late-evening 65 at 11:41 PM LST, the preliminary 62 superseded) — where all-same-day-groups misses ten. 10-13's maximum is in the 20-02 group, which spans
+and was never consulted. Across the 137 days, daytime-only would miss **fourteen** — 08-27, 09-14, 10-13, 10-17,
+10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) 11-27 (a pre-sunrise 57 in the 02-08 group only) 12-06 (a late-evening 53 at 11:59 PM LST, the preliminary 50 superseded) 12-14 (a late-evening 65 at 11:41 PM LST, the preliminary 62 superseded) and 12-15 (a pre-sunrise 65 at 3:03 AM LST in the 02-08 group only) — where all-same-day-groups misses ten. 10-13's maximum is in the 20-02 group, which spans
 midnight local and is excluded by construction (see the 10-13 section). 10-17's is in **no group at all**:
 it was set at 12:08 AM LST, in the minutes before the 02-08 window opens (see the 10-17 section). 10-27's is the same family: 61 at 12:27 AM LST, in no group (see the 10-27 section). The 98 % was under-specified, not wrong; two
 of three available groups were going in, and no earlier day in the run stressed it.
@@ -263,7 +263,7 @@ It is not a one-off. Across the 49 days:
 
 | | days |
 |---|---|
-| afternoon group **exactly equals** the morning group | **33/135** — upper bound |
+| afternoon group **exactly equals** the morning group | **34/137** — upper bound |
 | …and also exceeds every snapshot inside its own window | **16** |
 
 Twelve exact ties, each landing precisely on the morning maximum, looked far more
@@ -1250,6 +1250,8 @@ The advance call is meant to be made on the **15:51-label ob (19:51 UTC)** and c
 The logged estimates, errors and market comparisons stand as recorded (the 16:00 candle in each entry is correct: it holds the 19:51 UTC ob). What they are **not** is a clean test of the pools: on six of the twelve days the pool I quoted was for a shape the day did not have at 19:51 UTC, and the "banked" value could also differ (12-05: banked 65 at the call, 66 on the true ob). The pool results in the notes since 12-02 should be read with that in mind. From 12-14 the call waits for the 15:51-label line.
 
 **12-14: a warm, wet frontal day; the evening high of 65 supersedes the preliminary 62; point estimate 63 missed by two, the market's side right and the daytime pool wrong.** The first call on the true 15:51-label ob (the correction of 12-14). Overnight and morning climbed to 62.06 F at 11:51 label (the 08-14 group 16.7 C), then rain: 59 for four hours, banked 62 at the *top* of 61-62, below-and-flat (59, gap 3). The below&flat pools (gap ≥ 3, n=6 {+0 ×6}; n=24 {+0 ×21, ...}) put 61-62 at ~80 %; the 15:00 and 16:00 markets put only ~18-22 % there and ~77-79 % on 63+, with 65-66 at ~26.5 %; NWS hourly peaked at 61 and showed no evening rise. It settled **65 at 11:41 PM LST**, a surge ahead of a warm front (62.96 at 23:39 LST, 64.04 at the 23:51 LST ob, a 5-minute 65 above every hourly ob): the preliminary (62 at 10:54 AM LST, issued 4:44 PM EST) was **superseded by +3**, the second +3 and the fourth evening-high supersession (11-22 +2, 11-26 +8, 12-06 +3, 12-14 +3). Point estimate 63 (the market's median; the pool said 62) missed by 2; the market's mode 63-64 (~52.5 %) missed too, but its 65-66 (~26.5 %) vs the pool's ~5 % was the right side, so the row is recorded and not counted as a market win. Max-of-groups (62) misses by 3. The pools since 10-15 are daytime-shape pools and contain no warm-front evening-surge day with falling pressure: on a wet day with PRESFR and a dew point within ~3 C of the temperature, treat the banked value as a floor and follow the 15:00 market. Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-15, thirty-two days after the close.
+
+**12-15: a warm foggy day whose high, 65, was already banked at 3:03 AM LST; point estimate 65 hit.** Day two of the warm sector: 64.04 F at the 02:58 and 07:51 label obs, the 02-08 label group 18.3 C = 64.94 F = 65 above every hourly ob, a trough of 61 in the morning rain, 64.04 again at 14:51-17:51 label. Banked 65 (the group) at the *top* of 64-65, equal to the 08-14 group (64) and flat, 1 F above the last ob; no usable shape pool (equal&flat with banked > the last ob, n=4, contaminated by 12-06). The 16:00 market ~96.5 % on 64-65 and the NWS hourly cooling from 62 agreed on the +0 side. It settled **65 at 3:03 AM LST**, +0: point estimate 65 error 0, the preliminary high (65) equals the final, the top-of-bucket boundary held (15 of 23 since 11-04), and the market and the pool-free call agreed (no table row). The preliminary LOW (61 at 12:36 PM LST) was superseded by 53 at 10:14 PM LST (-8 F). Only the 02-08 group carries the high, so daytime-only groups (afternoon + 08-14) miss it by 1 F, the fourteenth such day; max-of-groups is right. On 12-14 the 15:00 market priced the evening surge and was right; on 12-15 it priced none and none came: the market was the better guide on both wet warm-front days. Kalshi's KXHIGHNY-26NOV13 still returns no markets on the morning of 12-16, thirty-three days after the close.
 
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
