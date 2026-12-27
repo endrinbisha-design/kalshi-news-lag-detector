@@ -1,6 +1,6 @@
 import os; os.chdir(os.environ.get('EARLY_CALL_WORK','early_call_work'))
 import json,time,urllib.request,urllib.error,os
-B="https://api.elections.kalshi.com/trade-api/v2"; D="/tmp/claude-0/s/933782313243/scratchpad/early/"
+B="https://api.elections.kalshi.com/trade-api/v2"; D="./"
 allm={}
 def g(p):
     a=0
