@@ -110,3 +110,12 @@ A pool conditioned on more than shape (wind, sky, dewpoint); a month-restricted 
 limit orders inside the spread; the 15:00 candle (noisier — its +3 tail on 10-25 and its
 stale pre-15:51 prices on 10-29 show why). The candle archive makes all of these runnable
 without waiting for new days.
+
+## Correction, 2026-12-27: Phoenix rows in the NYC history
+
+`call_log.jsonl` holds three Phoenix rows from July (156 NYC days, not 159). The script keyed rows by
+date only, so Phoenix's 114 and 117 replaced NYC's high on 07-23 and 07-24 and entered the
+falling-shape and all-shape pools as a rise of +35. Now excluded. On the data through 2026-12-26
+(121 days): POOL_YES -$194 -> -$161 (68 bets), POOL_NO -$203 -> -$148 (81 bets), pool Brier still
+0.060 vs market 0.037. FAV (-$32) and PRELIM (+$4) are unchanged, and so is the conclusion. The older
+tables above were produced before this fix.

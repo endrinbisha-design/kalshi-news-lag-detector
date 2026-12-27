@@ -113,7 +113,8 @@ def summarize(bets, days_all):
 
 
 def main():
-    log = {r["target_date"]: r for r in map(json.loads, (ROOT / "track_record/call_log.jsonl").open())}
+    log = {r["target_date"]: r for r in map(json.loads, (ROOT / "track_record/call_log.jsonl").open())
+           if r.get("city") != "phoenix"}   # three July rows are Phoenix
     cache = json.loads((ROOT / "track_record/kalshi_candles_pm.json").read_text())
     first = min(log)
     snap, grp = load_metar(dt.date.fromisoformat(first), dt.date.today() + dt.timedelta(days=1))
