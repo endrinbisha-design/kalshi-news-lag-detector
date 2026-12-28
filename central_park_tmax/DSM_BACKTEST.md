@@ -101,3 +101,31 @@ to 86c at 20:17Z and 92c at 20:18Z; it won 94%.
 **This is not yet a strategy.** The message is stamped 20:15Z, but we do not know the second at which the public
 can read it. If that is 20:17Z, the 20:16Z row is impossible to trade. Size at those quotes is also unknown,
 and this was found after looking. Next step: record actual arrival times on public feeds, live.
+
+## Follow-up, same day: who gets the first two minutes? (exploratory)
+
+**Arrival, one live recording (2026-12-28).** The 20:15Z message appeared on the NWS public file server at
+20:16:12Z, 72 seconds after its stamp, and our recorder had it 2 seconds later. `api.weather.gov` listed it
+by 20:20:44Z. The DSM said 46, already the public high, so the price barely moved. Best-ask size before the
+release was 5 contracts on the favorite and 2 on the next bucket.
+
+**Every trade on 259 surprise days (2025-26, DSM above the best public reading).** Of these, 153 had a burst
+of at least 100 contracts bought within 2 seconds, usually starting about 70-85 or 113-136 seconds after the
+stamp. Buyers of the DSM's bucket at 97c or less, after fee, by time since the burst began:
+
+| Seconds after the burst began | Contracts | Average price | Profit | 95% interval |
+|---|---|---|---|---|
+| 0-0.5 | 133,945 | 77c | +$20,303 | +$8,882 to +$30,803 |
+| 0.5-1 | 3,473 | 86c | +$453 | +$67 to +$1,147 |
+| 1-2 | 6,256 | 81c | +$1,049 | +$67 to +$2,876 |
+| 2-5 | 3,754 | 90c | +$308 | +$32 to +$673 |
+| 5-10 | 6,105 | 89c | +$205 | -$579 to +$786 |
+| 10-30 | 19,931 | 88c | -$818 | -$5,111 to +$2,405 |
+
+About nine tenths of the profit made in the first ten seconds goes to orders in the first half second. The
+burst is defined from the trades themselves, so the first rows describe what the fastest traders earned, not
+what a new trader could.
+
+**Conclusion.** The slow-looking one-minute prices were mostly prices from *before* the message was public. The
+edge is real but belongs to automated traders reacting in under half a second. Checking a public file every
+two seconds cannot compete. **The speed idea is closed for New York.**
