@@ -13,7 +13,7 @@ quantisation section — are deliberately frozen at what was known when the call
 and should not be refreshed. Everything else tracks the latest run.
 
 This document exists because on 09-11 I claimed the preliminary CLI had beaten the
-six-hour group and that "the ordering is reversed." **Tested across all 148 days, that is
+six-hour group and that "the ordering is reversed." **Tested across all 149 days, that is
 wrong.** The groups are settlement-grade and the preliminary is not.
 
 ## Clock labels after DST ends (2026-11-01)
@@ -38,10 +38,10 @@ sample before pooling it.
 
 | source | available | matches settlement |
 |---|---|---|
-| morning group (8 AM–2 PM) | 1:51 PM | 45/148 — **30 %** |
-| preliminary CLI | ~4:31–5:14 PM ‡ | 106/125 — **85 %** |
-| afternoon group (2 PM–8 PM) | 7:51 PM | 117/148 — **79 %** † |
-| **max of ALL same-day groups** | **7:51 PM** | **135/148 — 91 %** |
+| morning group (8 AM–2 PM) | 1:51 PM | 46/149 — **31 %** |
+| preliminary CLI | ~4:31–5:14 PM ‡ | 107/126 — **85 %** |
+| afternoon group (2 PM–8 PM) | 7:51 PM | 118/149 — **79 %** † |
+| **max of ALL same-day groups** | **7:51 PM** | **136/149 — 91 %** |
 
 ‡ **Not always.** On 2026-09-28 the preliminary was issued at **9:41 PM**, absent from
 both api.weather.gov and IEM AFOS through 5:47 PM — a real absence, not a feed miss. It
@@ -58,7 +58,7 @@ rather than measured.**
 It originally read "max of both groups" and was computed from the morning and afternoon
 groups only. 2026-09-14 broke it: an overnight-max day settling at 75, where morning
 (73.04) and afternoon (73.94) both round to 74, while the **2 AM–8 AM group reads 75.02**
-and was never consulted. Across the 148 days, daytime-only would miss **seventeen** — 08-27, 09-14, 10-13, 10-17,
+and was never consulted. Across the 149 days, daytime-only would miss **seventeen** — 08-27, 09-14, 10-13, 10-17,
 10-27, 11-06 (the 02-08 group alone read the 70 set at 1:06 AM LST), 11-13 (see below), 11-22 (a late-evening high, see below) and 11-24 (a first-LST-hour 51 in no group) 11-26 (a late-evening 52, see below) 11-27 (a pre-sunrise 57 in the 02-08 group only) 12-06 (a late-evening 53 at 11:59 PM LST, the preliminary 50 superseded) 12-14 (a late-evening 65 at 11:41 PM LST, the preliminary 62 superseded) 12-15 (a pre-sunrise 65 at 3:03 AM LST in the 02-08 group only) and 12-16 (a first-LST-hour 57 in no group) and 12-20 (a 9:26 PM LST 44, the preliminary 43 superseded) and 12-25 (a 12:00 AM LST 55 in no group, 20 F above the afternoon) — where all-same-day-groups misses twelve. 10-13's maximum is in the 20-02 group, which spans
 midnight local and is excluded by construction (see the 10-13 section). 10-17's is in **no group at all**:
 it was set at 12:08 AM LST, in the minutes before the 02-08 window opens (see the 10-17 section). 10-27's is the same family: 61 at 12:27 AM LST, in no group (see the 10-27 section). The 98 % was under-specified, not wrong; two
@@ -263,7 +263,7 @@ It is not a one-off. Across the 49 days:
 
 | | days |
 |---|---|
-| afternoon group **exactly equals** the morning group | **35/148** — upper bound |
+| afternoon group **exactly equals** the morning group | **36/149** — upper bound |
 | …and also exceeds every snapshot inside its own window | **16** |
 
 Twelve exact ties, each landing precisely on the morning maximum, looked far more
@@ -832,8 +832,9 @@ interpolated 01:00–01:05 EDT value, not the banked max. The market priced exac
 | 12-14 | 61-62 ~80 % | ~18 % (63+ ~79 %) | 65 | market's side (mode missed; not counted) |
 | 12-21 | 51-52 ~17 % | ~87.5 % | 52 | market |
 | 12-22 | 45-46 ~33 % | ~83 % | 47 | pool (bucket 47-48 ~64 % vs the market ~16 %) |
+| 12-27 | 46-47 ~35 % | ~91 % | 47 | market |
 
-Five of the eight market wins (the pool has four wins, 10-22, 11-04, 11-05 and 12-22; 11-06, 11-08, 11-09, 11-10, 11-11, 11-15, 11-17, 11-18, 11-19, 11-20, 11-21, 11-23, 11-24, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-08, 12-09, 12-10, 12-12, 12-13 and 12-21 made it thirty-three market wins) were cases of the pool putting too much weight on a **+2 tail**; the other three (10-28, 10-29, 11-03) were on the +0 / +1 side.
+Five of the eight market wins (the pool has four wins, 10-22, 11-04, 11-05 and 12-22; 11-06, 11-08, 11-09, 11-10, 11-11, 11-15, 11-17, 11-18, 11-19, 11-20, 11-21, 11-23, 11-24, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-08, 12-09, 12-10, 12-12, 12-13, 12-21 and 12-27 made it thirty-four market wins) were cases of the pool putting too much weight on a **+2 tail**; the other three (10-28, 10-29, 11-03) were on the +0 / +1 side.
 The pool's first win was the market putting too little weight on the **ordinary +1
 excursion** between flat hourly reads on a clear, calm afternoon (10-15, 10-18, 10-21 and
 10-22 all did it). Those are different claims and are tracked separately. The practice
@@ -1276,6 +1277,8 @@ The session was offline from the evening of 12-17 to the morning of 12-21 (a new
 **Corrections, 2026-12-27.** (1) Kalshi *did* finalize KXHIGHNY-26NOV13, at **47** (49-or-below YES), the same value as the logged final CLI. The daily "still returns no markets" remarks (12-03 to 12-27) were false: the check read the top-level `markets` field, which is empty when markets are nested under `event`. They have been removed. All 159 dates' Kalshi settlement values are now in `track_record/kalshi_settlements.json`. (2) `precip_in` had been carried forward from the previous entry on 16 days since 11-05 (e.g. 12-24 logged 0.00 in, actual 3.03 in); it is now the CLI value, and those days' `regime` reads wet. Highs, lows, estimates and prices were not affected.
 
 **Scoring the logged point estimates, 2026-09-16 to 2026-12-26** (`scripts/my_call_backtest.py`, 99 days): exact 61, within 1 F 93, right bucket 78, wrong bucket 21. A flat $10 YES on the called bucket at the 20:00 UTC ask, 91 tradeable days: 70-21, **-$124.07 on $875 (-14.2 %)**, day-bootstrap 95 % CI [-219, -31]. The market favourite on the same days: 77-14, -$39.80 (-4.6 %), CI [-120, +35]. Where the call and the favourite differed (9 days) the call went 1-8. Fills at the quoted ask are assumed.
+
+**12-27: a clear, calm plateau of 46, banked 47 from the 17:51Z group; the market beat a thin pool; point estimate 47 hit.** Four equal readings (16:51Z-19:51Z) under the 08-14 group's 47, flat, gap 1. The flat gap-1 pool (n=12) gave 46-47 only ~35 %, the 20 UTC market ~91 % (90/91), the NWS hourly peak 47. It settled **47 at 2:42 PM LST**; the 20:15Z DSM had already said so. Preliminary equals final for the high and the low (35 at 6:48 AM). Another disagreement won by the market.
 
 ## A second zero-mass claim fell, for the same reason as the first — 2026-09-27
 
