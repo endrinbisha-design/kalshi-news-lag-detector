@@ -1,6 +1,6 @@
 # Full technical brief: predicting Central Park's daily high and trading it on Kalshi
 
-*Written 2026-12-27 for review by another model. It is self-contained; you do not need the code. All
+*Written 2026-12-27, corrected 2026-12-28, for review by another model. It is self-contained; you do not need the code. All
 P&L figures are backtests or paper scoring of logged calls, using real Kalshi prices unless marked
 otherwise. Times are Eastern Standard Time (EST = UTC-5) unless marked. Temperatures are °F.*
 
@@ -9,6 +9,55 @@ otherwise. Times are Eastern Standard Time (EST = UTC-5) unless marked. Temperat
 7 Other components · 8 Betting rules and scoring · 9 Results · 10 The market · 11 Known flaws ·
 12 Ideas already tested · 13 Not tested · 14 Limits and acceptance rules ·
 Appendix A core code · Appendix B day-by-day record
+
+---
+
+## Update, 2026-12-28: read this first
+
+Two outside reviews led to checks that changed several things in this brief.
+
+1. **The Daily Summary Message (DSM) was missing.** NWS product `DSMNYC` gives the station's official
+   maximum so far at **20:15Z and 21:15Z** (3:15 and 4:15 PM EST; 4:15 and 5:15 PM EDT). Archive: 2019 on.
+
+   | How often it already equals the final high | 2019-24 | 2025-26 |
+   |---|---|---|
+   | Highest public hourly or 6-hour reading by 2:51 PM EST | 52% | 50% |
+   | DSM at 20:15Z | 85% | 82% |
+   | DSM at 21:15Z | 92% | 90% |
+
+   It is above the highest public reading on 37% of days. On the 99 scored days the 20:15Z DSM was exact
+   86 times and my call, made 15 minutes earlier, 61 times. After the 20:15Z DSM the high still rises on
+   about 21% of November-February days, 11% of May-August days and 9% of September-October days.
+2. **Tenths of a degree carry no information here.** Over 99.9% of KNYC hourly readings since 2019 are
+   whole degrees F converted to Celsius. "Distance to the next .5" is therefore not usable.
+3. **Settlement source:** since 2026-08-14 the rules name The Weather Company instead of the NWS report. Its
+   value matched the final climate report on all 135 days since. The one mismatch in about 1,900 days is
+   2025-06-18 (Kalshi 84, archived report 83).
+4. **Highs are sometimes revised down:** 2026-11-13 (52 to 47, after trading closed) and 2026-08-27 (81 to
+   77, the same afternoon), about 3 of 710 days since 2025.
+5. **The favorite/longshot pattern in section 10 changed sign.** Average profit per contract at the 8 AM
+   midpoint, before costs, with 95% intervals:
+
+   | | 2021-24 | 2025-26 |
+   |---|---|---|
+   | Bet against 8-25c buckets | -3.1c (-5.7 to -0.5) | +3.8c (+1.4 to +6.1) |
+   | Buy 55-85c buckets | -5.7c (-11.8 to +0.7) | +2.5c (-3.2 to +8.3) |
+
+6. **Maker fees:** Kalshi's API lists this series as `quadratic`, the type without maker fees. The fee
+   schedule itself could not be opened to confirm.
+7. **Checked and not supported:** the blend does not inflate odds (they sum to 0.97 per day); the 0.5F
+   smoothing helps rather than hurts; separate winter and summer error pools do not improve forecasts.
+8. **Checked and supported:** 51 of the 341 main-test bets fell on days whose high came before 6 AM, and
+   lost $215. The other 290 made about $41. With equal contracts instead of $10 orders the main test is +$3
+   (interval -$319 to +$318). Model C should separate a banked high set by the 6-hour maximum (later beaten on
+   43% of days) from one set or tied by a late hourly reading (67-69%).
+9. **Evening clue, not yet compared with prices:** in October-April, when the forecast for 7 or 10 PM was
+   within 2F of the highest hourly reading so far, the final high beat that reading by 2F or more on 64 of
+   169 days, against 54 of 454 otherwise.
+10. **Two log errors fixed:** the highs on 2026-07-21 and 2026-07-25 were 81, not 80.
+
+**Two tests are set up with rules committed before any result** (`DSM_BACKTEST.md`,
+`MAKER_BACKTEST.md`). Neither had been run when this was written, so do not assume either works.
 
 ---
 
@@ -42,12 +91,12 @@ anything from here, so label guesses as guesses.
   below", "54 or above"). In 2021-22 there were often fewer, and some were overlapping "X or above".
 - **Trading hours:** opens about 10 AM the previous day, closes 11:59 PM Eastern on the day.
 - **Settlement value:** the whole-degree maximum in the National Weather Service (NWS) Daily Climate
-  Report (CLI) for Central Park.
+  Report (CLI) for Central Park. Since 2026-08-14 the named source is The Weather Company (see the update).
 - **Which day:** the report uses midnight to midnight **standard time all year**. During daylight
   saving that is 1 AM to 1 AM on the clock.
 - **Which reading:** the report uses the station's near-continuous record, not the hourly readings.
-- **Rounding:** half-up. A true maximum of 111.5 settles as 112, so distance to the next **.5**
-  matters, not distance to the next whole degree.
+- **Rounding:** the settled value is a whole degree. KNYC's own readings are already whole degrees F, so
+  their decimals (from the Celsius conversion) say nothing about how close the next degree is.
 - **Verification:** Kalshi's results match the archived climate report on 10,163 of 10,165 comparable
   buckets. My reconstruction from station reports matched the paying bucket on 204 of 204 settled
   city-days (68 days x New York, Phoenix, Las Vegas).
@@ -59,11 +108,12 @@ anything from here, so label guesses as guesses.
 | Time (EST) | What | Notes |
 |---|---|---|
 | Day before, and all day | NBM hourly cycles; GFS every 6 h; NAM; HRRR hourly; ensembles | NBM = National Blend of Models, already statistically corrected |
-| :51 every hour | KNYC reading, to 0.1°C | On a public feed 1-3 minutes later. `api.weather.gov` can lag by up to an hour; `aviationweather.gov` does not |
+| :51 every hour | KNYC reading, whole °F reported as 0.1°C | On a public feed 1-3 minutes later. `api.weather.gov` can lag by up to an hour; `aviationweather.gov` does not |
 | 6:51 AM | 6-hour max/min for about 1-7 AM | |
 | 12:51 PM | 6-hour max/min for about 7 AM-1 PM | First true maximum covering the morning |
 | ~4:30 PM clock time (EST or EDT) | **Preliminary climate report** | Official high so far, "valid as of 4 PM". Usually 4:30-5:15 PM; once as late as 9:41 PM |
-| 6:51 PM | 6-hour max/min for about 1-7 PM | The only true maximum for the afternoon, long after prices have settled |
+| **3:15 PM and 4:15 PM EST** (20:15Z, 21:15Z all year) | **Daily Summary Message** (`DSMNYC`) | Official maximum so far, with its time |
+| 6:51 PM | 6-hour max/min for about 1-7 PM | Confirms the afternoon after the DSM |
 | 12:51 AM | 6-hour max/min for about 7 PM-1 AM | Spans two climate days, so it is ambiguous |
 | ~1:30 AM next day | **Final climate report** | Settles the contract |
 
@@ -594,7 +644,7 @@ markets, look-ahead bugs or small samples.
 - **Cloud and wind** from satellite, airports or HRRR, by time of day.
 - **Full ensembles** (GEFS, ECMWF), NBM percentiles, and AI weather models.
 - **Evening-high and midnight-high days** as their own problem.
-- **One- or five-minute station data** to close the measurement gap before 6:51 PM.
+- **One- or five-minute station data** to close the measurement gap before the 3:15 PM EST DSM.
 - **Disagreement by forecaster:** whether the price over-follows NBM, the NWS point forecast or phone
   weather apps.
 - **The daily-low market,** and other cities beyond the 68-day, 3-city study.
