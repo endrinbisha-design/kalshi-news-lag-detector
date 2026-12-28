@@ -29,6 +29,7 @@ def main():
     at = lambda s, d: rel + d if not s else dt.datetime.combine(day, dt.time.fromisoformat(s), dt.timezone.utc)
     start, end = at(a.start, dt.timedelta(seconds=-60)), at(a.end, dt.timedelta(minutes=8))
     out = Path(a.out) if a.out else ROOT / f"track_record/dsm_live/{day}_{a.stamp}.jsonl"; out.parent.mkdir(parents=True, exist_ok=True)
+    time.sleep(max(0, (start - now()).total_seconds()))
     fh, lock = out.open("a"), threading.Lock()
     def write(**k):
         with lock: fh.write(json.dumps(k) + "\n"); fh.flush()
@@ -58,7 +59,6 @@ def main():
                 time.sleep(.5); continue
             except Exception as e: write(kind="error", feed="kalshi", got=now().isoformat(), err=repr(e)[:160])
             time.sleep(1.5)
-    time.sleep(max(0, (start - now()).total_seconds()))
     T = [threading.Thread(target=feed, args=(n, u, g)) for n, (u, g) in FEEDS.items()] + [threading.Thread(target=book)]
     for t in T: t.start()
     for t in T: t.join()
