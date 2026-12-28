@@ -307,8 +307,8 @@ Pool as of 2026-12-26 (156 days since 2026-07-21):
 |---|---|---|---|---|---|---|
 | Rising | 46 | 1 | 18 | 21 | 4 | 2 |
 | Flat | 65 | 1 | 23 | 32 | 6 | 3 |
-| Falling | 45 | 1 | 32 | 11 | 1 | 0 |
-| All | 156 | 3 | 73 | 64 | 11 | 5 |
+| Falling | 45 | 0 | 32 | 12 | 1 | 0 |
+| All | 156 | 2 | 73 | 65 | 11 | 5 |
 
 5. **Judgment.** An AI assistant combines the pool with sky, wind, the NWS hourly forecast and the
    current prices and writes down one whole-degree estimate. This is not a formula, it is allowed to see
@@ -455,8 +455,8 @@ market's lead over the model has widened.
 | Rule | Bets | Won | Avg price | Net | Return | 95% interval |
 |---|---|---|---|---|---|---|
 | Buy the favorite at 3 PM | 121 | 85% | 87c | -$32 | -2.8% | -$127 to +$58 |
-| Buy YES if the pool is 10+ points above the ask | 68 | 16% | 16c | -$161 | -23.9% | -$463 to +$192 |
-| Buy NO if the pool says 10+ points overpriced | 81 | 19% | 18c | -$148 | -18.4% | -$482 to +$228 |
+| Buy YES if the pool is 10+ points above the ask | 71 | 18% | 17c | -$88 | -12.5% | -$421 to +$281 |
+| Buy NO if the pool says 10+ points overpriced | 80 | 19% | 19c | -$138 | -17.3% | -$472 to +$239 |
 | Buy the preliminary report's bucket at 4 PM* | 73 | 92% | 93c | +$4 | +0.5% | -$65 to +$87 |
 
 *This uses the candle ending 4 PM EST (5 PM EDT in summer). Under EST the preliminary usually comes out

@@ -50,8 +50,8 @@ price and subtracts the Kalshi taker fee.
 
 | situation | tool output | actual |
 |---|---|---|
-| NYC 3:45 PM, 80.1 F banked | P(80–81) = **96.2 %**, net edge **+6.2 ¢** vs the 89 ¢ price | 80 → **won** |
-| NYC 11:30 AM, 76 F so far | **not determined**; P(82–83) = 9 % vs the 53 ¢ I recommended | 80 → that rec **lost** |
+| NYC 3:45 PM, 80.1 F banked | P(80–81) = **96.2 %**, net edge **+6.2 ¢** vs the 89 ¢ price | 81 → **won** |
+| NYC 11:30 AM, 76 F so far | **not determined**; P(82–83) = 9 % vs the 53 ¢ I recommended | 81 → that rec **lost** |
 | PHX 2:45 PM, 116.6 F banked | P(117–118) = 75 %, **rounding-boundary warning** | 116.6 → settles **117** |
 
 The tool would have endorsed the one winning bet and vetoed a losing one — and it flags

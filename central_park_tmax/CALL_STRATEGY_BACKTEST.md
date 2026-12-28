@@ -119,3 +119,11 @@ falling-shape and all-shape pools as a rise of +35. Now excluded. On the data th
 (121 days): POOL_YES -$194 -> -$161 (68 bets), POOL_NO -$203 -> -$148 (81 bets), pool Brier still
 0.060 vs market 0.037. FAV (-$32) and PRELIM (+$4) are unchanged, and so is the conclusion. The older
 tables above were produced before this fix.
+
+## Correction, 2026-12-28: two July highs
+
+The log had the 07-21 and 07-25 highs as 80. The final climate report, the DSM and Kalshi's settlement all
+say 81, so both rows are corrected. On the same 121 days: POOL_YES -$161 (68 bets) -> -$88 (71 bets),
+POOL_NO -$148 (81 bets) -> -$138 (80 bets), pool Brier still 0.060 vs market 0.037. FAV and PRELIM are
+unchanged. Both pool intervals still include zero, so the conclusion stands. A $73 swing from two days of
+history shows how little these totals can be trusted.

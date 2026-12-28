@@ -33,7 +33,7 @@ is not).
 
 | date | regime | NBM | HRRR/GFS | NWS | model | **actual** | calls | result |
 |---|---|---|---|---|---|---|---|---|
-| Jul 21 | storm | 78 | 84/85 | 80 | 79 | **80** | NO ≤78 | ✅ |
+| Jul 21 | storm | 78 | 84/85 | 80 | 79 | **81** | NO ≤78 | ✅ |
 | Jul 22 | clean warm | 83 | 85/84 | 84 | 84.7 | **86–87** | NO ≤83, YES 86–87 | ✅ ✅ |
 
 > **Accuracy note (honesty first):** I have logged the **two** call-days I can verify directly
