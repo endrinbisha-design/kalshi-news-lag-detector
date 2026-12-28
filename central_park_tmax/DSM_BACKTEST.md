@@ -48,3 +48,56 @@ That is 12 versions on each of two periods. Anything else is labelled explorator
 ## Exploratory (no pass mark)
 Speed of price moves around the release on days when the DSM maximum is above the highest reading and
 6-hour maximum already public.
+
+---
+
+# Results (run 2026-12-28, rules above unchanged)
+
+**The main test failed.** Data: 6,218 buckets of one-minute prices; 704 days with a usable 20:15Z model in
+2025-26. Code: `scripts/dsm_release/backtest.py`. The main net was recomputed separately, settling from the
+climate report instead of Kalshi's result: same $87.73. Prices end with the 2026-12-26 market, the last one
+with a result.
+
+## Main test: 20:15Z release, blend, 5c edge, filled 20:20Z, 2025-26
+| Check | Result | Pass? |
+|---|---|---|
+| Profit, interval above zero | +$88 on 151 bets (+5.8%), interval -$326 to +$621 | No |
+| Filled 5 minutes later | -$3 | No |
+| Paying 1c worse | +$33 | Yes |
+| Blend beats market on log loss | Blend 0.0972, market 0.0940 (worse; interval includes zero) | No |
+
+By year: 2025 +$51 (76 bets), 2026 +$37 (75). Without the best three days: -$261.
+
+## All other versions
+| Version | 2025-26 at 20:15Z | 2025-26 at 21:15Z | 2021-24 at 20:15Z | 2021-24 at 21:15Z |
+|---|---|---|---|---|
+| Blend 5c | (main test) | -$28 (79 bets) | +$652 (112), +$110 five minutes later | +$170 (57), +$67 later |
+| Blend 10c | +$168 (73), -$192 to +$641 | -$42 (36) | +$644 (78) | +$179 (34) |
+| Model alone 5c | -$768 (349) | +$48 (193) | +$505 (192) | -$197 (84) |
+| Model alone 10c | -$573 (211) | -$196 (121) | +$464 (134) | +$76 (45) |
+| Tail: buy every bucket above the DSM | **-$2,694 (491), won 6%** | -$1,093 (343) | -$3,581 (410) | -$3,792 (395) |
+| Buy the DSM's own bucket | +$43 (278) | -$17 (155) | +$589 (86) | +$66 (47) |
+
+- **Late warming is not underpriced.** Buying it lost heavily in every period and at both releases.
+- The 21:15Z blend is significantly worse than the market on log loss.
+- 2021-24 looks good at 20:20Z but most of it is gone five minutes later, and the books were thin.
+- Self-check: in four simulated worlds where the 20:20Z price is exactly right, the main rule placed 0, 0, 3
+  and 0 bets.
+
+## Exploratory: how fast the price reacts (not part of the committed test)
+Buying the bucket that holds the 20:15Z DSM maximum, at the ask, 3-97c, by minute, 2025-26:
+
+| Minute (Z) | Bets | Won | Average ask | Net | Interval |
+|---|---|---|---|---|---|
+| 20:16 | 361 | 84% | 74c | +$1,410 (+39%) | +$770 to +$2,143 |
+| 20:17 | 310 | 83% | 76c | +$662 (+21%) | +$201 to +$1,240 |
+| 20:18 | 264 | 80% | 79c | +$131 (+5%) | -$250 to +$632 |
+| 20:19 | 272 | 79% | 79c | +$56 (+2%) | -$322 to +$544 |
+| 20:20 | 278 | 80% | 80c | +$43 (+2%) | -$299 to +$492 |
+
+Where the DSM was 1F above the best public reading (234 days), its bucket's midpoint went from 78c at 20:16Z
+to 86c at 20:17Z and 92c at 20:18Z; it won 94%.
+
+**This is not yet a strategy.** The message is stamped 20:15Z, but we do not know the second at which the public
+can read it. If that is 20:17Z, the 20:16Z row is impossible to trade. Size at those quotes is also unknown,
+and this was found after looking. Next step: record actual arrival times on public feeds, live.
