@@ -13,7 +13,7 @@ now = lambda: dt.datetime.now(dt.timezone.utc)
 FEEDS = {  # name: (url, seconds between polls)
     "tgftp": ("https://tgftp.nws.noaa.gov/data/raw/cx/cxus41.kokx.dsm.nyc.txt", 2),
     "nws_api": ("https://api.weather.gov/products/types/DSM/locations/NYC", 10),
-    "iem": ("https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&limit=1&fmt=text", 5),
+    "iem": ("https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=DSMNYC&limit=1&fmt=text", 20),
 }
 
 def get(url):
