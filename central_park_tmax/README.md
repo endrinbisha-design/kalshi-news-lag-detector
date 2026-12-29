@@ -1,5 +1,10 @@
 # central_park_tmax
 
+> **Status, 2026-12-29: trading research is closed; only the daily temperature log continues.** None of the
+> pre-set tests gave a credible, executable edge over Kalshi's prices: early calls (`EARLY_CALL_BACKTEST.md`),
+> afternoon calls (`CALL_STRATEGY_BACKTEST.md`), the DSM release in New York (`DSM_BACKTEST.md`) and in other cities
+> (`OTHER_CITIES_DSM.md`), limit orders (`MAKER_BACKTEST.md`) and a hidden Markov model (`HMM_TEST.md`).
+
 Station-specific **model-output-statistics (MOS)** system that predicts **tomorrow's maximum
 temperature at NY City Central Park (KNYC / GHCN `USW00094728` / WBAN 94728)** and converts a
 continuous predictive distribution into **calibrated integer-Fahrenheit report probabilities**

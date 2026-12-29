@@ -1,5 +1,10 @@
 # Full technical brief: predicting Central Park's daily high and trading it on Kalshi
 
+> **Status, 2026-12-29: trading research is closed; only the daily temperature log continues.** None of the
+> pre-set tests gave a credible, executable edge over Kalshi's prices: early calls (`EARLY_CALL_BACKTEST.md`),
+> afternoon calls (`CALL_STRATEGY_BACKTEST.md`), the DSM release in New York (`DSM_BACKTEST.md`) and in other cities
+> (`OTHER_CITIES_DSM.md`), limit orders (`MAKER_BACKTEST.md`) and a hidden Markov model (`HMM_TEST.md`).
+
 *Written 2026-12-27, corrected 2026-12-28, for review by another model. It is self-contained; you do not need the code. All
 P&L figures are backtests or paper scoring of logged calls, using real Kalshi prices unless marked
 otherwise. Times are Eastern Standard Time (EST = UTC-5) unless marked. Temperatures are °F.*
