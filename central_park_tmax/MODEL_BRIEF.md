@@ -56,8 +56,9 @@ Two outside reviews led to checks that changed several things in this brief.
    169 days, against 54 of 454 otherwise.
 10. **Two log errors fixed:** the highs on 2026-07-21 and 2026-07-25 were 81, not 80.
 
-**Two tests are set up with rules committed before any result** (`DSM_BACKTEST.md`,
-`MAKER_BACKTEST.md`). Neither had been run when this was written, so do not assume either works.
+**Three tests with rules committed before any result have now been run, and all three failed:** trading the DSM
+release in New York (`DSM_BACKTEST.md`), resting limit orders (`MAKER_BACKTEST.md`), and trading the DSM release in
+24 other cities (`OTHER_CITIES_DSM.md`). (Updated 2026-12-29.)
 
 ---
 
