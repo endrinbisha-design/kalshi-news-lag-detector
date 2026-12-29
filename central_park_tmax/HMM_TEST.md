@@ -40,3 +40,41 @@ paper trading. These bets are also reported if the main test fails, but cannot r
 ## Also reported
 HMM against the simple table on R (is it a better forecast of ours?), the raw HMM against the market, and a check
 with R shuffled between days, where the HMM should add nothing.
+
+---
+
+# Results (2026-12-29)
+
+**The main test failed. The idea is dropped, with no retuning.**
+
+K = 3 was chosen on 2019-2024. Fit 213 days, test 646 days (2025-01-01 to 2026-12-26).
+
+| 2025-26, log score per day (higher is better) | Difference | 95% interval |
+|---|---|---|
+| **Blend minus price alone (refitted power)** | **-0.0020** | **-0.0211 to +0.0172** |
+| **Blend minus raw price** | **+0.0029** | **-0.0170 to +0.0220** |
+| HMM alone minus raw price | -0.1718 | -0.2304 to -0.1168 |
+| Simple table alone minus raw price | -0.1711 | -0.2208 to -0.1233 |
+| HMM minus simple table, forecasting R (711 days) | +0.0075 | -0.0187 to +0.0325 |
+
+Typical (geometric mean) probability given to the bucket that won: raw price 68.7%, HMM 57.9%, blend 68.9%.
+Powers: price alone 1.18; blend 0.90 on the market and 0.42 on the HMM.
+
+- **As a forecast of ours** the HMM names the exact final degree 57.1% of the time against 53.7% for the simple
+  table, but the difference in log score is within noise on 2025-26.
+- **Shuffle check:** with R shuffled between days of the same season and gap, the blend scored +0.0000 against the price
+  alone (-0.0156 to +0.0166): the real hidden states did no better than scrambled ones.
+- **Best case with hindsight:** even with powers picked on the test days themselves, the HMM adds only +0.0058 a day.
+- **Bets (cannot rescue the test):** 192 bets, +$88 (-$361 to +$601); 1c worse +$25; an hour later +$79.
+
+## Every variant looked at
+- K on 2019-2024, HMM minus simple table: 2 +0.0098, 3 +0.0202, 4 +0.0139, 6 +0.0172, 8 +0.0129, 10 +0.0150.
+- **First run, before a fix:** on 39 fitting days in 2021-24 the script treated separate yes/no questions
+  ("60 or above", "62 or above") as one full set of buckets. No test days were affected. That run gave -0.0041
+  (-0.0240 to +0.0160) against the price alone and -0.0004 against the raw price, with 217 bets at -$56. The rerun
+  requires a complete ladder. Three odd bucket labels from 2022 were also parsed before any scoring.
+- 2025 alone -0.0137, 2026 alone +0.0080 (blend minus price alone).
+
+## Limits
+Wind direction is missing for 44% of readings (light or variable wind). The powers rest on 213 days, mostly 2022, because early
+markets were often thin or wide.

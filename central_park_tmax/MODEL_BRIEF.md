@@ -58,7 +58,8 @@ Two outside reviews led to checks that changed several things in this brief.
 
 **Three tests with rules committed before any result have now been run, and all three failed:** trading the DSM
 release in New York (`DSM_BACKTEST.md`), resting limit orders (`MAKER_BACKTEST.md`), and trading the DSM release in
-24 other cities (`OTHER_CITIES_DSM.md`). (Updated 2026-12-29.)
+24 other cities (`OTHER_CITIES_DSM.md`). A hidden Markov model of the day's weather also failed: it added nothing to
+the 3 PM price (`HMM_TEST.md`). (Updated 2026-12-29.)
 
 ---
 

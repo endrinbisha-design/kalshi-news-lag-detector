@@ -1,0 +1,3 @@
+UA='central_park_tmax/0.1 (research)'
+for y in 2019 2020 2021 2022 2023 2024 2025 2026; do for i in 1 2 3 4 5 6; do [ -s o$y.csv ] && break
+ curl -s -m 200 -A "$UA" "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=NYC&data=metar&data=sknt&data=drct&data=alti&data=p01i&data=skyc1&data=skyc2&data=skyc3&data=skyl1&data=wxcodes&year1=$y&month1=1&day1=1&year2=$((y+1))&month2=1&day2=1&tz=Etc/UTC&format=onlycomma&latlon=no&missing=M&trace=T&report_type=3&report_type=4" -o t; if [ $(wc -c < t) -gt 400000 ]; then mv t o$y.csv; else head -c 90 t; sleep $((i*5)); fi; done; echo "$y $(wc -l < o$y.csv)"; sleep 2; done; echo END
